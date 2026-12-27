@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Folder Ponyo — Untuk [ISI: nama panggilan]</title>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --biru:   #2E6F8A;
+    --karang: #E46B6B;
+    --krem:   #FBF4E4;
+    --tinta:  #1C3543;
+    --biru-muda: rgba(46, 111, 138, .12);
+    --biru-garis: rgba(46, 111, 138, .28);
+    --karang-garis: rgba(228, 107, 107, .42);
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(251, 244, 228, .95) 0 18%, transparent 45%),
+      radial-gradient(circle at 88% 16%, rgba(228, 107, 107, .14) 0 16%, transparent 42%),
+      linear-gradient(180deg, #B9DCE8 0%, #D8EEF4 42%, var(--krem) 100%);
+    color: var(--tinta);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.72;
+    overflow-wrap: break-word;
+  }
+
+  /* ---------- banner atas ala laut Ponyo ---------- */
+  .laut-atas {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 16px 44px;
+    background: linear-gradient(180deg, #8EC6D8 0%, #B6DEE9 68%, transparent 100%);
+    text-align: center;
+  }
+
+  .laut-atas::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 34px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 34' preserveAspectRatio='none'><path d='M0,18 Q50,2 100,18 T200,18 T300,18 T400,18 T500,18 T600,18 L600,34 L0,34 Z' fill='%23D8EEF4'/></svg>");
+    background-size: 600px 34px;
+    background-repeat: repeat-x;
+  }
+
+  .pita-judul {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    background: var(--krem);
+    border: 2px solid var(--biru);
+    border-radius: 999px;
+    box-shadow: 0 4px 0 rgba(46, 111, 138, .22);
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--biru);
+    position: relative;
+    z-index: 2;
+  }
+
+  .stiker-gratis {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    padding: 4px 10px;
+    background: var(--karang);
+    color: var(--krem);
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    transform: rotate(8deg);
+    border-radius: 6px;
+    box-shadow: 0 2px 0 rgba(28, 53, 67, .25);
+    z-index: 3;
+  }
+
+  .pita-tengah {
+    position: relative;
+    z-index: 2;
+    margin-top: 12px;
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: clamp(22px, 5.5vw, 32px);
+    font-weight: 700;
+    color: var(--tinta);
+    letter-spacing: .04em;
+  }
+
+  /* deretan ikon melayang di banner */
+  .deret-dekor-atas {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 14px;
+  }
+
+  .ikon-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+  .ikon-slot svg,
+  .ikon-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .ikon-slot img { border-radius: 6px; }
+
+  .s-34 { width: 34px; height: 34px; }
+  .s-40 { width: 40px; height: 40px; }
+  .s-46 { width: 46px; height: 46px; }
+  .s-54 { width: 54px; height: 54px; }
+  .s-64 { width: 64px; height: 64px; }
+
+  .melayang-1 { transform: rotate(-8deg) translateY(-2px); }
+  .melayang-2 { transform: rotate(5deg) translateY(4px); }
+  .melayang-3 { transform: rotate(-4deg) translateY(-4px); }
+  .melayang-4 { transform: rotate(7deg) translateY(2px); }
+  .melayang-5 { transform: rotate(-6deg) translateY(3px); }
+
+  /* ---------- wadah utama folder ---------- */
+  .bungkus {
+    width: 100%;
+    max-width: 44rem;
+    margin: -18px auto 0;
+    padding: 0 clamp(12px, 3.5vw, 22px) 56px;
+    position: relative;
+    z-index: 4;
+  }
+
+  /* panel kaca ala folder di gambar */
+  .panel-kaca {
+    background: rgba(251, 244, 228, .88);
+    border: 2px solid var(--biru-garis);
+    border-radius: 20px;
+    box-shadow: 0 14px 28px -20px rgba(28, 53, 67, .48), inset 0 1px 0 rgba(255, 255, 255, .8);
+    padding: clamp(16px, 4vw, 26px);
+    margin-bottom: 18px;
+    position: relative;
+  }
+
+  /* label pojok ala "Apps", "Process", "To Do", "Other" */
+  .judul-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: -6px 0 14px;
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--biru);
+    letter-spacing: .04em;
+  }
+
+  .label-kecil {
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(28, 53, 67, .72);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- dock ikon ala bagian Apps ---------- */
+  .dock-apps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .kartu-app {
+    background: rgba(255, 255, 255, .58);
+    border: 1.5px solid rgba(46, 111, 138, .22);
+    border-radius: 14px;
+    padding: 10px 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    color: var(--tinta);
+    line-height: 1.2;
+  }
+
+  .kartu-app .ikon-slot { width: 48px; height: 48px; }
+
+  /* ---------- sampul / sapaan pembuka ---------- */
+  .sapaan {
+    text-align: center;
+    padding: 8px 4px 4px;
+  }
+
+  .meta-tanggal {
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--karang);
+    margin: 0 0 10px;
+  }
+
+  .nama-penerima {
+    font-size: clamp(28px, 7.5vw, 40px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.18;
+    margin: 0 0 10px;
+    color: var(--tinta);
+  }
+
+  .salam-singkat {
+    max-width: 36ch;
+    margin: 0 auto 16px;
+    color: rgba(28, 53, 67, .86);
+    font-size: clamp(17px, 3.6vw, 18px);
+  }
+
+  /* tombol utama buka surat */
+  .tombol-buka {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: .85em 1.7em;
+    min-height: 50px;
+    background: var(--karang);
+    color: var(--krem);
+    border: 2px solid #C65252;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #B84747;
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tombol-buka:hover { background: #D85D5D; }
+  .tombol-buka:active { transform: translateY(2px); box-shadow: 0 2px 0 #B84747; }
+  .tombol-buka:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
+  .tombol-buka .ikon-slot { width: 24px; height: 24px; }
+
+  html:not(.js) .tombol-buka { display: none; }
+
+  /* ---------- SATU momen: surat tersibak ---------- */
+  .js .surat-lipat {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 1s cubic-bezier(.5, 0, .2, 1);
+  }
+
+  .js .surat-lipat-dalam {
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity .8s ease .15s;
+  }
+
+  .js .surat-lipat.buka { grid-template-rows: 1fr; }
+  .js .surat-lipat.buka .surat-lipat-dalam { opacity: 1; }
+
+  /* ---------- dokumen surat berhias (baris ke-3 gambar) ---------- */
+  .lembar-surat {
+    position: relative;
+    background: #FFFDF8;
+    border: 2px solid var(--biru-garis);
+    border-radius: 16px;
+    padding: clamp(18px, 4.5vw, 30px);
+    margin-top: 8px;
+    box-shadow: 0 8px 0 rgba(46, 111, 138, .12);
+  }
+
+  /* garis kertas & sudut ditempeli ikon dokumen/kerang */
+  .sudut-ikon {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+  }
+  .sudut-kiri-atas { top: -12px; left: -10px; transform: rotate(-12deg); }
+  .sudut-kanan-atas { top: -12px; right: -10px; transform: rotate(10deg); }
+  .sudut-kiri-bawah { bottom: -12px; left: -10px; transform: rotate(8deg); }
+  .sudut-kanan-bawah { bottom: -12px; right: -10px; transform: rotate(-8deg); }
+
+  .lembar-surat p { margin: 0 0 1.05em; }
+  .lembar-surat p:last-child { margin-bottom: 0; }
+
+  .pembatas-kerang {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0 14px;
+    color: var(--biru);
+    opacity: .85;
+  }
+  .pembatas-kerang::before,
+  .pembatas-kerang::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--biru-garis) 0 6px, transparent 6px 12px);
+  }
+
+  /* ---------- ucapan teman ala "To Do / Other" ---------- */
+  .tab-teman {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .tombol-teman {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 8px;
+    min-height: 46px;
+    background: rgba(255, 255, 255, .62);
+    border: 1.5px solid var(--biru-garis);
+    border-radius: 999px;
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    color: var(--tinta);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tombol-teman .ikon-slot { width: 28px; height: 28px; }
+  .tombol-teman:hover { background: rgba(46, 111, 138, .12); }
+
+  .tombol-teman[aria-selected="true"] {
+    background: var(--biru);
+    border-color: var(--biru);
+    color: var(--krem);
+  }
+
+  .tombol-teman:focus-visible { outline: 3px solid var(--karang); outline-offset: 2px; }
+
+  .kotak-pesan {
+    position: relative;
+    background: rgba(255, 255, 255, .72);
+    border: 1.5px dashed var(--biru-garis);
+    border-radius: 14px;
+    padding: 16px 16px 14px 66px;
+    min-height: 96px;
+  }
+
+  .ikon-dokumen-pesan {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    width: 42px;
+    height: 52px;
+  }
+
+  .kutipan-teman {
+    margin: 0 0 8px;
+    font-style: italic;
+    color: var(--tinta);
+  }
+
+  .nama-teman-pengirim {
+    margin: 0;
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--karang);
+  }
+
+  /* ---------- doa ala "Process" ---------- */
+  .panel-doa {
+    background: linear-gradient(180deg, rgba(46, 111, 138, .14) 0%, rgba(251, 244, 228, .92) 100%);
+  }
+
+  .isi-doa {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .isi-doa p {
+    margin: 0;
+    font-size: clamp(17px, 3.5vw, 18.5px);
+    line-height: 1.75;
+  }
+
+  .ikon-doa { width: 58px; height: 58px; flex-shrink: 0; }
+
+  /* ---------- penutup ala "Other" ---------- */
+  .penutup-kartu {
+    text-align: center;
+  }
+
+  .barakallah {
+    font-size: clamp(21px, 5vw, 27px);
+    font-style: italic;
+    margin: 4px 0 8px;
+    color: var(--tinta);
+  }
+
+  .tidak-dibalas {
+    margin: 0 auto 16px;
+    max-width: 34ch;
+    color: rgba(28, 53, 67, .86);
+  }
+
+  .baris-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .tombol-kirim,
+  .tombol-aamiin {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: .75em 1.5em;
+    border-radius: 999px;
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tombol-kirim {
+    background: rgba(255, 255, 255, .68);
+    border: 2px solid var(--biru-garis);
+    color: var(--biru);
+  }
+  .tombol-kirim:hover:not(:disabled) { background: var(--biru-muda); }
+  .tombol-kirim:disabled {
+    cursor: default;
+    color: rgba(28, 53, 67, .58);
+    border-color: rgba(28, 53, 67, .18);
+    background: rgba(28, 53, 67, .05);
+  }
+
+  .tombol-aamiin {
+    background: var(--biru);
+    border: 2px solid var(--biru);
+    color: var(--krem);
+    box-shadow: 0 3px 0 #1E4E62;
+  }
+  .tombol-aamiin:hover:not(:disabled) { background: #265D74; }
+  .tombol-aamiin:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #1E4E62; }
+  .tombol-aamiin:disabled {
+    cursor: default;
+    background: rgba(28, 53, 67, .08);
+    border-color: rgba(28, 53, 67, .18);
+    color: rgba(28, 53, 67, .6);
+    box-shadow: none;
+  }
+
+  .tombol-kirim:focus-visible,
+  .tombol-aamiin:focus-visible { outline: 3px solid var(--karang); outline-offset: 2px; }
+
+  .pesan-balasan {
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--biru);
+    background: rgba(46, 111, 138, .1);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 8px auto 0;
+    max-width: 38ch;
+  }
+
+  .ttd {
+    margin: 16px 0 0;
+    font-style: italic;
+    color: rgba(28, 53, 67, .88);
+  }
+
+  /* ---------- deretan dekorasi bawah ---------- */
+  .pita-dekor-bawah {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px 16px;
+    margin-top: 20px;
+    padding: 14px 10px;
+    background: rgba(255, 255, 255, .45);
+    border: 2px dashed var(--biru-garis);
+    border-radius: 18px;
+  }
+
+  /* ---------- panel panduan ganti gambar ---------- */
+  .panduan-gambar {
+    margin-top: 18px;
+    background: rgba(255, 255, 255, .65);
+    border: 1.5px solid var(--biru-garis);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+  }
+
+  .panduan-gambar summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--biru);
+  }
+
+  .panduan-gambar code {
+    font-family: "Courier New", Courier, monospace;
+    background: rgba(46, 111, 138, .12);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+
+  .daftar-slot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .slot-chip {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 16px;
+    padding: 3px 8px;
+    background: rgba(251, 244, 228, .9);
+    border: 1px solid var(--biru-garis);
+    border-radius: 6px;
+  }
+
+  /* ---------- reduced motion & mobile ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .js .surat-lipat,
+    .js .surat-lipat-dalam { transition: none; }
+  }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; line-height: 1.68; }
+    .dock-apps { grid-template-columns: repeat(3, 1fr); }
+    .isi-doa { flex-direction: column; align-items: flex-start; }
+    .kotak-pesan { padding: 14px 14px 14px 14px; }
+    .ikon-dokumen-pesan { position: static; width: 38px; height: 46px; margin-bottom: 6px; }
+    .baris-aksi { flex-direction: column; align-items: stretch; }
+    .tombol-kirim, .tombol-aamiin { width: 100%; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Banner laut atas -->
+<header class="laut-atas">
+  <span class="stiker-gratis">Edisi Laut</span>
+
+  <div class="pita-judul">
+    <span class="ikon-slot s-34" data-asset="shell-biru" aria-hidden="true"></span>
+    Ponyo Folder · 27 Des 2026
+  </div>
+
+  <div class="pita-tengah">Folder Kecil dari Nazril</div>
+
+  <div class="deret-dekor-atas" aria-hidden="true">
+    <img class="ikon-slot s-40 melayang-1" src="icon ponyo/kerang2.png"></img>
+    <img class="ikon-slot s-40 melayang-2" src="icon ponyo/ubur.png"></img>
+    <img class="ikon-slot s-40 melayang-3" src="icon ponyo/fish.png"></img>
+    <img class="ikon-slot s-40 melayang-4" src="icon ponyo/boat.png"></img>
+    <img class="ikon-slot s-52 melayang-5" src="icon ponyo/head-ponyo.png"></img>
+    <img class="ikon-slot s-52 melayang-1" src="icon ponyo/head-kosuke.png"></img>
+    <img class="ikon-slot s-40 melayang-2" src="icon ponyo/kerang4.png"></img>
+    <img class="ikon-slot s-40 melayang-3" src="icon ponyo/ponyo.png"></img>
+    <img class="ikon-slot s-40 melayang-4" src="icon ponyo/hat.png"></img>
+    <img class="ikon-slot s-40 melayang-5" src="icon ponyo/kerang3.png"></img>
+  </div>
+</header>
+
+<div class="bungkus">
+
+  <!-- Panel 1: Sapaan & tombol buka (ala folder Apps) -->
+  <section class="panel-kaca" aria-labelledby="judul-folder">
+    <div class="judul-panel">
+      <span id="judul-folder">Apps · Folder Utama</span>
+      <!-- <span class="label-kecil">tidak dikirim ke chat</span> -->
+    </div>
+
+    <div class="sapaan">
+      <p class="meta-tanggal">Catatan untuk hari kelahiranmu</p>
+      <h1 class="nama-penerima">Rahma</h1>
+      <p class="salam-singkat">
+        Assalamu&rsquo;alaikum Warahmatullahi Wabarahkatuh.
+      </p>
+
+      <button class="tombol-buka" id="tombolBuka" type="button" aria-controls="suratLipat" aria-expanded="false">
+        <span class="ikon-slot" data-asset="dokumen-bintang" aria-hidden="true"></span>
+        Buka Surat
+      </button>
+    </div>
+
+    <!-- Dock dekoratif ala Apps di gambar -->
+    <div class="dock-apps" aria-hidden="true" style="margin-top:16px;">
+      <div class="kartu-app">
+        <img src="icon ponyo/kerang.png" height="48px">
+        Kerang
+      </div>
+      <div class="kartu-app">
+        <img src="icon ponyo/head-ponyo.png" height="48px">
+        Ponyo
+      </div>
+      <div class="kartu-app">
+        <img src="icon ponyo/head-kosuke.png" height="48px">
+        Sosuke
+      </div>
+      <div class="kartu-app">
+        <span class="ikon-slot" data-asset="dokumen-kerang"></span>
+        Surat
+      </div>
+      <div class="kartu-app">
+        <img src="icon ponyo/boat.png" height="32px">
+        Perahu
+      </div>
+      <div class="kartu-app">
+        <img src="icon ponyo/ubur.png" height="48px">
+        Ubur-ubur
+      </div>
+    </div>
+  </section>
+
+  <!-- Surat yang tersibak (satu momen animasi) -->
+  <div class="surat-lipat" id="suratLipat">
+    <div class="surat-lipat-dalam">
+
+      <!-- Panel 2: Surat apresiasi singkat -->
+      <article class="panel-kaca" aria-label="Surat apresiasi">
+        <div class="judul-panel">
+          <span>Process · Surat Singkat</span>
+          <!-- <span class="label-kecil">maks. 120 kata</span> -->
+        </div>
+
+        <div class="lembar-surat">
+          <span class="ikon-slot sudut-ikon sudut-kiri-atas" data-asset="dokumen-bintang" aria-hidden="true"></span>
+          <span class="ikon-slot sudut-ikon sudut-kanan-atas" data-asset="shell-merah" aria-hidden="true"></span>
+          <span class="ikon-slot sudut-ikon sudut-kiri-bawah" data-asset="shell-kuning" aria-hidden="true"></span>
+          <span class="ikon-slot sudut-ikon sudut-kanan-bawah" data-asset="dokumen-ikan" aria-hidden="true"></span>
+
+          <p>
+            Assalamu&rsquo;alaikum Warahmatullahi Wabarahkatuh. Barakallahu fii umrik. 
+            Semoga makin solehah, panjang umur & cita-cita tercapai.
+          </p>
+
+          <p>
+            Gak tau mau nambah apa, ga bisa berword-word lagi.
+          </p>
+        </div>
+      </article>
+
+      <!-- Panel 3: Ucapan teman-teman -->
+      <section class="panel-kaca" aria-labelledby="judul-teman" hidden>
+        <div class="judul-panel">
+          <span id="judul-teman">To Do · Ucapan Teman-teman</span>
+          <span class="label-kecil">pilih nama</span>
+        </div>
+
+        <div class="tab-teman" role="tablist" aria-label="Ucapan teman">
+          <button class="tombol-teman" role="tab" id="tab-1" aria-controls="pesan-1" aria-selected="true">
+            <span class="ikon-slot" data-asset="ponyo" aria-hidden="true"></span>
+            [ISI: nama teman 1]
+          </button>
+          <button class="tombol-teman" role="tab" id="tab-2" aria-controls="pesan-2" aria-selected="false" tabindex="-1">
+            <span class="ikon-slot" data-asset="sosuke" aria-hidden="true"></span>
+            [ISI: nama teman 2]
+          </button>
+          <button class="tombol-teman" role="tab" id="tab-3" aria-controls="pesan-3" aria-selected="false" tabindex="-1">
+            <span class="ikon-slot" data-asset="ember-ponyo" aria-hidden="true"></span>
+            [ISI: nama teman 3]
+          </button>
+          <button class="tombol-teman" role="tab" id="tab-4" aria-controls="pesan-4" aria-selected="false" tabindex="-1">
+            <span class="ikon-slot" data-asset="ikan-biru" aria-hidden="true"></span>
+            [ISI: nama teman 4]
+          </button>
+        </div>
+
+        <div class="kotak-pesan" id="pesan-1" role="tabpanel" aria-labelledby="tab-1">
+          <span class="ikon-slot ikon-dokumen-pesan" data-asset="dokumen-bintang" aria-hidden="true"></span>
+          <p class="kutipan-teman">&ldquo;[ISI: pesan teman 1]&rdquo;</p>
+          <p class="nama-teman-pengirim">&mdash; [ISI: nama teman 1]</p>
+        </div>
+
+        <div class="kotak-pesan" id="pesan-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <span class="ikon-slot ikon-dokumen-pesan" data-asset="dokumen-kerang" aria-hidden="true"></span>
+          <p class="kutipan-teman">&ldquo;[ISI: pesan teman 2]&rdquo;</p>
+          <p class="nama-teman-pengirim">&mdash; [ISI: nama teman 2]</p>
+        </div>
+
+        <div class="kotak-pesan" id="pesan-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <span class="ikon-slot ikon-dokumen-pesan" data-asset="dokumen-rumput" aria-hidden="true"></span>
+          <p class="kutipan-teman">&ldquo;[ISI: pesan teman 3]&rdquo;</p>
+          <p class="nama-teman-pengirim">&mdash; [ISI: nama teman 3]</p>
+        </div>
+
+        <div class="kotak-pesan" id="pesan-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+          <span class="ikon-slot ikon-dokumen-pesan" data-asset="dokumen-ikan" aria-hidden="true"></span>
+          <p class="kutipan-teman">&ldquo;[ISI: pesan teman 4]&rdquo;</p>
+          <p class="nama-teman-pengirim">&mdash; [ISI: nama teman 4]</p>
+        </div>
+      </section>
+
+      <!-- Panel 4: Doa dan harapan -->
+      <section class="panel-kaca panel-doa" aria-labelledby="judul-doa">
+        <div class="judul-panel">
+          <span id="judul-doa">Process · Doa &amp; Harapan</span>
+          <!-- <span class="label-kecil">tulus &amp; singkat</span> -->
+        </div>
+
+        <div class="isi-doa">
+          <span class="ikon-slot ikon-doa" data-asset="ponyo-besar" aria-hidden="true"></span>
+          <p>
+            Semoga Allah menjaga u di bagian hidup yang ga dilihat orang lain,
+            memudahkan kuliah dan urusannya, dan menguatkan langkahnya di jalan yang lurus.
+          </p>
+        </div>
+      </section>
+
+      <!-- Panel 5: Penutup sopan -->
+      <footer class="panel-kaca penutup-kartu" aria-label="Penutup">
+        <div class="judul-panel">
+          <span>Other · Penutup</span>
+          <!-- <span class="label-kecil">cukup aamiin</span> -->
+        </div>
+
+        <div class="pembatas-kerang" aria-hidden="true">
+          <span class="ikon-slot s-34" data-asset="shell-karang"></span>
+          <span class="ikon-slot s-34" data-asset="perahu-merah"></span>
+          <span class="ikon-slot s-34" data-asset="shell-biru"></span>
+        </div>
+
+        <p class="barakallah">Barakallahu fii umrik.</p>
+        <p class="tidak-dibalas">
+          Keren gasihh awokawokawok .Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh.
+        </p>
+
+        <div class="baris-aksi">
+          <button class="tombol-kirim" id="tombolKirim" type="button">
+            <span class="ikon-slot s-34" data-asset="perahu-merah" aria-hidden="true"></span>
+            Kirim ke Chat
+          </button>
+          <button class="tombol-aamiin" id="tombolAamiin" type="button">
+            <span class="ikon-slot s-34" data-asset="shell-kuning" aria-hidden="true"></span>
+            Aamiin
+          </button>
+        </div>
+
+        <p class="pesan-balasan" id="pesanKirim" hidden>
+          buka wa manual aja
+        </p>
+        <p class="pesan-balasan" id="pesanAamiin" hidden>
+          Aamiin. Syukron udah baca sampe bawah.
+        </p>
+
+        <p class="ttd">&mdash; Nazril</p>
+
+        <!-- Dekorasi bawah tambahan -->
+        <div class="pita-dekor-bawah" aria-hidden="true">
+          <span class="ikon-slot s-40" data-asset="shell-abu"></span>
+          <span class="ikon-slot s-40" data-asset="shell-biru"></span>
+          <span class="ikon-slot s-40" data-asset="shell-kuning"></span>
+          <span class="ikon-slot s-40" data-asset="shell-merah"></span>
+          <span class="ikon-slot s-40" data-asset="shell-ungu"></span>
+          <span class="ikon-slot s-40" data-asset="shell-oranye"></span>
+          <span class="ikon-slot s-40" data-asset="shell-karang"></span>
+          <span class="ikon-slot s-44" data-asset="ubur-ubur"></span>
+          <span class="ikon-slot s-44" data-asset="ikan-biru"></span>
+          <span class="ikon-slot s-44" data-asset="ember-ponyo"></span>
+          <span class="ikon-slot" data-asset="topi-kapten"></span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Panduan ganti gambar -->
+  <details class="panduan-gambar" hidden>
+    <summary>Cara mengganti ikon dengan potongan gambarmu sendiri</summary>
+    <p>
+      Setiap ikon di halaman ini memakai atribut <code>data-asset="nama-slot"</code>.
+      Kamu bisa memotong ikon dari lembar Ponyo Folder Icons lalu menaruhnya di folder
+      <code>assets/</code> (atau menempelkan URL langsung di dalam objek <code>ASSET_URLS</code>
+      pada bagian atas <code>&lt;script&gt;</code>). Jika file belum ada atau gagal dimuat,
+      halaman otomatis memakai gambar SVG bawaan sehingga tidak pernah tampil gambar rusak.
+    </p>
+    <div class="daftar-slot" id="daftarSlot"></div>
+  </details>
+
+</div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  /* ============================================================
+     PENGATURAN GANTI GAMBAR
+     Isi URL/path gambar hasil potonganmu di sini, contoh:
+     'shell-merah': 'assets/shell-merah.png'
+     Biarkan kosong ('') untuk memakai ikon SVG bawaan.
+     ============================================================ */
+  var ASSET_URLS = {
+    'shell-abu': 'icon ponyo/kerang2.png',
+    'shell-biru': 'icon ponyo/kerang.png',
+    'shell-kuning': 'icon ponyo/kerang3.png',
+    'shell-merah': 'icon ponyo/kerang4.png',
+    'shell-ungu': 'icon ponyo/kerang.png',
+    'shell-oranye': 'icon ponyo/kerang3.png',
+    'shell-karang': 'icon ponyo/kerang2.png',
+    'ubur-ubur': 'icon ponyo/ubur.png',
+    'ember-ponyo': 'icon ponyo/ponyo.png',
+    'ikan-biru': 'icon ponyo/fish.png',
+    'ponyo': 'icon ponyo/head-ponyo.png',
+    'sosuke': 'icon ponyo/head-kosuke.png',
+    'topi-kapten': 'icon ponyo/hat.png',
+    'perahu-merah': 'icon ponyo/boat.png',
+    'ponyo-besar': 'icon ponyo/ponyo-kid.png',
+    'dokumen-bintang': '',
+    'dokumen-kerang': '',
+    'dokumen-rumput': '',
+    'dokumen-ikan': ''
+  };
+
+  /* ---------- pustaka SVG bawaan meniru lembar ikon Ponyo ---------- */
+  var SVG_ICONS = {
+    'shell-abu': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M32 12 C14 12 8 32 12 48 C18 54 46 54 52 48 C56 32 50 12 32 12 Z" fill="#B9C7CC" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 14 L20 48 M32 14 L26 50 M32 14 L32 51 M32 14 L38 50 M32 14 L44 48" stroke="#2D4A58" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'shell-biru': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M32 13 C15 13 9 33 13 48 C19 54 45 54 51 48 C55 33 49 13 32 13 Z" fill="#AED9E6" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 15 L21 48 M32 15 L27 50 M32 15 L32 51 M32 15 L37 50 M32 15 L43 48" stroke="#2D4A58" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'shell-kuning': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M32 13 C14 13 8 34 13 49 C20 54 44 54 51 49 C56 34 50 13 32 13 Z" fill="#F3C969" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 15 L20 48 M32 15 L26 50 M32 15 L32 51 M32 15 L38 50 M32 15 L44 48" stroke="#2D4A58" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'shell-merah': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M32 14 C15 14 9 34 14 49 C21 54 43 54 50 49 C55 34 49 14 32 14 Z" fill="#F29E9E" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 16 L21 48 M32 16 L27 50 M32 16 L32 51 M32 16 L37 50 M32 16 L43 48" stroke="#2D4A58" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'shell-ungu': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M32 13 C15 13 9 33 14 49 C21 54 43 54 50 49 C55 33 49 13 32 13 Z" fill="#A9B8DF" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 15 L21 48 M32 15 L27 50 M32 15 L32 51 M32 15 L37 50 M32 15 L43 48" stroke="#2D4A58" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'shell-oranye': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M32 13 C14 13 8 34 13 49 C20 54 44 54 51 49 C56 34 50 13 32 13 Z" fill="#F6C46B" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 15 L20 48 M32 15 L26 50 M32 15 L32 51 M32 15 L38 50 M32 15 L44 48" stroke="#2D4A58" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'shell-karang': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M32 13 C15 13 9 34 14 49 C21 54 43 54 50 49 C55 34 49 13 32 13 Z" fill="#EB7D7D" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 15 L21 48 M32 15 L27 50 M32 15 L32 51 M32 15 L37 50 M32 15 L43 48" stroke="#2D4A58" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'ubur-ubur': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M14 30 C14 16 50 16 50 30 C44 35 20 35 14 30 Z" fill="#F4B5BE" stroke="#2D4A58" stroke-width="2.3"/><circle cx="26" cy="26" r="2" fill="#2D4A58"/><circle cx="38" cy="26" r="2" fill="#2D4A58"/><path d="M22 33 C20 42 25 46 22 54 M32 34 C30 43 35 47 32 55 M42 33 C40 42 45 46 42 53" stroke="#2D4A58" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'ember-ponyo': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M18 28 H46 L43 52 H21 Z" fill="#7FB99E" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 33 H46" stroke="#E46B6B" stroke-width="3"/><circle cx="32" cy="21" r="10" fill="#F7C6B8" stroke="#2D4A58" stroke-width="2.2"/><path d="M22 19 C24 10 40 10 42 19 C37 16 27 16 22 19 Z" fill="#D9534F" stroke="#2D4A58" stroke-width="2"/><circle cx="28" cy="21" r="1.6" fill="#2D4A58"/><circle cx="36" cy="21" r="1.6" fill="#2D4A58"/><path d="M29 25 Q32 28 35 25" stroke="#2D4A58" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'ikan-biru': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M12 34 C20 18 42 18 50 34 C42 48 20 48 12 34 Z" fill="#4A89B5" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><polygon points="46,34 60,24 58,34 60,44" fill="#4A89B5" stroke="#2D4A58" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="31" r="2.2" fill="#FBF4E4"/><circle cx="24" cy="31" r="1" fill="#2D4A58"/></svg>';
+    },
+    'ponyo': function () {
+      return '<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="19" fill="#F8C9B8" stroke="#2D4A58" stroke-width="2.4"/><path d="M12 32 C14 12 50 12 52 32 C44 24 20 24 12 32 Z" fill="#D9534F" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><circle cx="25" cy="34" r="2.2" fill="#2D4A58"/><circle cx="39" cy="34" r="2.2" fill="#2D4A58"/><path d="M27 41 Q32 45 37 41" stroke="#2D4A58" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20" cy="39" r="2.5" fill="#F29E9E" opacity=".7"/><circle cx="44" cy="39" r="2.5" fill="#F29E9E" opacity=".7"/></svg>';
+    },
+    'sosuke': function () {
+      return '<svg viewBox="0 0 64 64"><circle cx="32" cy="35" r="18" fill="#F8C9B8" stroke="#2D4A58" stroke-width="2.4"/><path d="M14 31 C16 14 48 14 50 31 C42 22 22 22 14 31 Z" fill="#5B4A3F" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><circle cx="25" cy="35" r="2.2" fill="#2D4A58"/><circle cx="39" cy="35" r="2.2" fill="#2D4A58"/><path d="M28 42 Q32 45 36 42" stroke="#2D4A58" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'topi-kapten': function () {
+      return '<svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="22" ry="6" fill="#3A5B6E" stroke="#2D4A58" stroke-width="2.4"/><path d="M18 42 C18 24 46 24 46 42 Z" fill="#FBF4E4" stroke="#2D4A58" stroke-width="2.4"/><path d="M18 36 H46" stroke="#D9534F" stroke-width="3"/></svg>';
+    },
+    'perahu-merah': function () {
+      return '<svg viewBox="0 0 64 64"><path d="M10 38 H54 L46 50 H18 Z" fill="#D9534F" stroke="#2D4A58" stroke-width="2.4" stroke-linejoin="round"/><rect x="24" y="26" width="16" height="12" fill="#FBF4E4" stroke="#2D4A58" stroke-width="2.2"/><path d="M8 52 Q20 48 32 52 T56 52" stroke="#4A89B5" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'ponyo-besar': function () {
+      return '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#F29E9E" stroke="#2D4A58" stroke-width="2.4"/><circle cx="32" cy="33" r="16" fill="#F8C9B8" stroke="#2D4A58" stroke-width="2"/><path d="M15 31 C18 14 46 14 49 31 C40 24 24 24 15 31 Z" fill="#D9534F" stroke="#2D4A58" stroke-width="2.2"/><circle cx="26" cy="34" r="2" fill="#2D4A58"/><circle cx="38" cy="34" r="2" fill="#2D4A58"/><path d="M28 40 Q32 44 36 40" stroke="#2D4A58" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    },
+    'dokumen-bintang': function () {
+      return '<svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="4" fill="#FFFDF8" stroke="#2D4A58" stroke-width="2.3"/><path d="M22 22 H42 M22 30 H42 M22 38 H36" stroke="#5B7C8D" stroke-width="2" stroke-linecap="round"/><polygon points="46,40 48,45 53,45 49,48 50,53 46,50 42,53 43,48 39,45 44,45" fill="#F3C969" stroke="#2D4A58" stroke-width="1.6"/></svg>';
+    },
+    'dokumen-kerang': function () {
+      return '<svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="4" fill="#FFFDF8" stroke="#2D4A58" stroke-width="2.3"/><path d="M22 22 H42 M22 30 H42 M22 38 H36" stroke="#5B7C8D" stroke-width="2" stroke-linecap="round"/><path d="M44 48 C40 42 44 36 50 38 C54 42 50 50 44 48 Z" fill="#F29E9E" stroke="#2D4A58" stroke-width="1.6"/></svg>';
+    },
+    'dokumen-rumput': function () {
+      return '<svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="4" fill="#FFFDF8" stroke="#2D4A58" stroke-width="2.3"/><path d="M22 22 H42 M22 30 H42 M22 38 H36" stroke="#5B7C8D" stroke-width="2" stroke-linecap="round"/><path d="M44 52 C42 44 46 40 48 44 C50 40 54 44 52 52 Z" fill="#7FB99E" stroke="#2D4A58" stroke-width="1.6"/></svg>';
+    },
+    'dokumen-ikan': function () {
+      return '<svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="4" fill="#FFFDF8" stroke="#2D4A58" stroke-width="2.3"/><path d="M22 22 H42 M22 30 H42 M22 38 H36" stroke="#5B7C8D" stroke-width="2" stroke-linecap="round"/><path d="M40 46 C44 42 50 42 52 46 C50 50 44 50 40 46 Z" fill="#4A89B5" stroke="#2D4A58" stroke-width="1.6"/></svg>';
+    }
+  };
+
+  /* ---------- pasang ikon ke semua slot ---------- */
+  function renderSlots() {
+    var slots = document.querySelectorAll('.ikon-slot[data-asset]');
+    slots.forEach(function (el) {
+      var key = el.getAttribute('data-asset');
+      var customUrl = ASSET_URLS[key];
+      if (customUrl) {
+        var img = document.createElement('img');
+        img.src = customUrl;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.onerror = function () {
+          el.innerHTML = SVG_ICONS[key] ? SVG_ICONS[key]() : '';
+        };
+        el.innerHTML = '';
+        el.appendChild(img);
+      } else {
+        el.innerHTML = SVG_ICONS[key] ? SVG_ICONS[key]() : '';
+      }
+    });
+
+    var daftar = document.getElementById('daftarSlot');
+    if (daftar) {
+      daftar.innerHTML = Object.keys(ASSET_URLS).map(function (k) {
+        return '<span class="slot-chip">' + k + '</span>';
+      }).join('');
+    }
+  }
+
+  renderSlots();
+
+  /* ---------- 1. buka surat (satu-satunya gerak) ---------- */
+  var tombolBuka = document.getElementById('tombolBuka');
+  var suratLipat = document.getElementById('suratLipat');
+
+  if (tombolBuka && suratLipat) {
+    tombolBuka.addEventListener('click', function () {
+      if (suratLipat.classList.contains('buka')) return;
+      suratLipat.classList.add('buka');
+      tombolBuka.setAttribute('aria-expanded', 'true');
+      tombolBuka.hidden = true;
+      suratLipat.setAttribute('tabindex', '-1');
+      suratLipat.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---------- 2. tab ucapan teman ---------- */
+  var tabs   = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+  function pilihTab(i) {
+    tabs.forEach(function (t, j) {
+      var aktif = (j === i);
+      t.setAttribute('aria-selected', aktif ? 'true' : 'false');
+      t.tabIndex = aktif ? 0 : -1;
+    });
+    panels.forEach(function (p, j) { p.hidden = (j !== i); });
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pilihTab(i); });
+    t.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); pilihTab(next); tabs[next].focus(); }
+    });
+  });
+
+  if (tabs.length) pilihTab(0);
+
+  /* ---------- 3. tombol Kirim ke Chat (sengaja tidak mengirim) ---------- */
+  var tombolKirim = document.getElementById('tombolKirim');
+  var pesanKirim  = document.getElementById('pesanKirim');
+
+  if (tombolKirim) {
+    tombolKirim.addEventListener('click', function () {
+      tombolKirim.disabled = true;
+      tombolKirim.lastChild.textContent = ' Tidak Dikirim';
+      if (pesanKirim) pesanKirim.hidden = false;
+    });
+  }
+
+  /* ---------- 4. tombol Aamiin ---------- */
+  var tombolAamiin = document.getElementById('tombolAamiin');
+  var pesanAamiin  = document.getElementById('pesanAamiin');
+
+  if (tombolAamiin) {
+    tombolAamiin.addEventListener('click', function () {
+      tombolAamiin.disabled = true;
+      tombolAamiin.lastChild.textContent = ' Aamiin.';
+      if (pesanAamiin) pesanAamiin.hidden = false;
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
